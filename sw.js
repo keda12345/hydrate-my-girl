@@ -1,7 +1,7 @@
 const prefix = 'garden:' + self.registration.scope + ':';
-const key = prefix + '1798254614344';
+const key = prefix + '1798273411583';
 self.oninstall = event => {
-  const requests = ["./","./index.html","./icon-192.png","./icon-512.png","./manifest.webmanifest","./assets/index-Bzkun0d0.css","./assets/index-Dd-QtW9g.js","./assets/Mailbox-Bpu6Y6eX.js"].map(path => new Request(path, { cache: 'reload' }));
+  const requests = ["./","./index.html","./icon-192.png","./icon-512.png","./manifest.webmanifest","./assets/index-Bzkun0d0.css","./assets/index-t2om7SMB.js","./assets/Mailbox-BMteqWHK.js","./assets/pour-DKrGqQYa.wav"].map(path => new Request(path, { cache: 'reload' }));
   event.waitUntil(caches.open(key).then(cache => cache.addAll(requests)).then(() => self.skipWaiting()));
 };
 self.onactivate = event => {
@@ -30,7 +30,25 @@ self.onfetch = event => {
     return await cache.match(request, { ignoreSearch: true, ignoreVary: true }) || fetch(request);
   })());
 };
+self.onpush = event => {
+  event.waitUntil(self.registration.showNotification('一口花园有一封新来信', {
+    icon: new URL('icon-192.png', self.registration.scope).href,
+    data: { inbox: true },
+    tag: 'garden-inbox'
+  }));
+};
 self.onnotificationclick = event => {
   event.notification.close();
-  event.waitUntil(clients.openWindow('./'));
+  const target = new URL(event.notification.data?.inbox ? './?inbox=1' : './', self.registration.scope).href;
+  event.waitUntil((async () => {
+    const windows = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const existing = windows.find(client => client.url.startsWith(self.registration.scope));
+    if (existing) {
+      try {
+        const opened = await existing.navigate(target);
+        if (opened) { await opened.focus().catch(() => {}); return; }
+      } catch {}
+    }
+    return clients.openWindow(target);
+  })());
 };
