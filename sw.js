@@ -1,7 +1,7 @@
 const prefix = 'garden:' + self.registration.scope + ':';
-const key = prefix + '1798292341154';
+const key = prefix + '1798347146870';
 self.oninstall = event => {
-  const requests = ["./","./index.html","./icon-192.png","./icon-512.png","./manifest.webmanifest","./assets/index-BQHIBS52.js","./assets/index-K5EdhuQa.css","./assets/Mailbox-DOLRPIAD.js","./assets/pour-DKrGqQYa.wav"].map(path => new Request(path, { cache: 'reload' }));
+  const requests = ["./","./index.html","./icon-192.png","./icon-512.png","./manifest.webmanifest","./assets/index-B5ocqtl9.js","./assets/index-K5EdhuQa.css","./assets/Mailbox-CGDX0ucL.js","./assets/pour-DKrGqQYa.wav"].map(path => new Request(path, { cache: 'reload' }));
   event.waitUntil(caches.open(key).then(cache => cache.addAll(requests)).then(() => self.skipWaiting()));
 };
 self.onactivate = event => {
